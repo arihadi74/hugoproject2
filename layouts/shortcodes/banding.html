@@ -1,0 +1,36 @@
+{{- $ids := split (.Get "ids") "," -}}
+{{- $platformMap := dict "shopee" "Shopee" "tokopedia" "Tokopedia" "tiktok" "TikTok Shop" "lazada" "Lazada" -}}
+<div class="banding-wrap">
+  <table class="banding-table">
+    <thead>
+      <tr>
+        <th>Produk</th>
+        <th>Harga (±)</th>
+        <th>Rating / Terjual</th>
+        <th>Cocok untuk</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $ids -}}
+        {{- $id := trim . " " -}}
+        {{- $p := index site.Data.products $id -}}
+        {{- if and $p $p.aktif -}}
+          {{- $platformLabel := index $platformMap $p.platform | default (title $p.platform) -}}
+          {{- $hargaRb := div $p.harga_perkiraan 1000 -}}
+          <tr>
+            <td><a href="#produk-{{ $p.id }}">{{ $p.nama }}</a></td>
+            <td>±Rp{{ $hargaRb }}rb<br><small>per {{ $p.harga_update }}</small></td>
+            <td>{{ $p.rating_shopee }} · {{ $p.terjual }}</td>
+            <td>{{ $p.cocok_untuk }}</td>
+            <td>
+              <a class="produk-btn produk-btn--sm produk-btn--primary" href="{{ $p.link_affiliate }}" rel="sponsored nofollow noopener" target="_blank">
+                Cek di {{ $platformLabel }} →
+              </a>
+            </td>
+          </tr>
+        {{- end -}}
+      {{- end -}}
+    </tbody>
+  </table>
+</div>

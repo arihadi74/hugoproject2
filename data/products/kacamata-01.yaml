@@ -1,0 +1,24 @@
+id: kacamata-01
+nama: "Kacamata Hitam Frame Kotak UV400 Retro (Contoh)"
+klaster: fashion-aksesoris
+platform: shopee
+harga_perkiraan: 35000
+harga_update: "2026-12-25"
+rating_shopee: 4.8
+jumlah_ulasan: 4100
+terjual: "5rb+"
+komisi: "17%"
+toko: "Nama Toko E (Star+)"
+link_affiliate: "https://s.shopee.co.id/xxxx-kacamata01"
+sub_id: "kacamata-uv400-01-shopee"
+alt_links: []
+gambar: "img/produk/kacamata-01/main.webp"
+sumber_gambar: "bank-konten-affiliate"
+plus_pembeli:
+  - "model kekinian dan ringan dipakai"
+  - "pengemasan aman dengan bubble wrap"
+minus_pembeli:
+  - "belum termasuk hard case tebal"
+sumber_ulasan: "410 ulasan Shopee, diakses 25 Des 2026"
+cocok_untuk: "liburan & aktivitas luar ruangan"
+aktif: true

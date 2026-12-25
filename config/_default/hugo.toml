@@ -2,13 +2,22 @@ baseURL = "https://daftarbelanja.pages.dev/"
 languageCode = "id"
 defaultContentLanguage = "id"
 title = "Daftar Belanja"
+theme = "blowfish"
 enableRobotsTXT = true
 
 [params]
   tagline = "Kurasi barang murah & estetik pilihan."
   description = "Situs kurasi barang murah & estetik (<Rp100rb) berbasis riset ulasan pembeli dan spesifikasi listing."
   noindex = true
-  author = "Tim Daftar Belanja"
+  colorScheme = "blowfish"
+  defaultAppearance = "light"
+  autoSwitchAppearance = true
+  enableSearch = false
+  enableCodeCopy = false
+  disableImageOptimization = false
+
+[params.author]
+  name = "Tim Daftar Belanja"
 
 [taxonomies]
   tag = "tags"

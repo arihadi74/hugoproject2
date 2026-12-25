@@ -1,0 +1,24 @@
+id: tas-02
+nama: "Tas Tote Bag Kanvas Resleting Muat Laptop (Contoh)"
+klaster: fashion-aksesoris
+platform: shopee
+harga_perkiraan: 39000
+harga_update: "2026-12-25"
+rating_shopee: 4.8
+jumlah_ulasan: 8300
+terjual: "10rb+"
+komisi: "16%"
+toko: "Nama Toko B (Star+)"
+link_affiliate: "https://s.shopee.co.id/xxxx-tas02"
+sub_id: "tas-tote-kanvas-02-shopee"
+alt_links: []
+gambar: "img/produk/tas-02/main.webp"
+sumber_gambar: "bank-konten-affiliate"
+plus_pembeli:
+  - "kapasitas lega, muat laptop 14 inci"
+  - "ada resleting dan kantong dalam"
+minus_pembeli:
+  - "bahan kanvas belum anti air"
+sumber_ulasan: "830 ulasan Shopee, diakses 25 Des 2026"
+cocok_untuk: "kuliah & kerja harian"
+aktif: true

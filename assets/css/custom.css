@@ -1,0 +1,118 @@
+.produk-card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1.25rem;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 640px) {
+  .produk-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.produk-card__media img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  margin: 0;
+}
+
+.produk-card__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.produk-card__price {
+  margin: 0 0 0.25rem;
+}
+
+.produk-card__meta,
+.produk-card__source {
+  font-size: 0.875rem;
+  opacity: 0.8;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.produk-card__proscons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 640px) {
+  .produk-card__proscons {
+    grid-template-columns: 1fr;
+  }
+}
+
+.produk-card__proscons ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.produk-card__fit {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.produk-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.produk-btn {
+  display: inline-block;
+  padding: 0.5rem 0.95rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.produk-btn--primary {
+  background: #0f5c4d;
+  color: #ffffff;
+}
+
+.produk-btn--primary:hover {
+  background: #0a4237;
+  color: #ffffff;
+}
+
+.produk-btn--secondary {
+  border: 1px solid #0f5c4d;
+  color: #0f5c4d;
+}
+
+.produk-btn--sm {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.banding-wrap {
+  overflow-x: auto;
+  margin: 1.25rem 0;
+}
+
+.banding-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.banding-table th,
+.banding-table td {
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}

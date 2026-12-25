@@ -1,0 +1,61 @@
+{{- /* Schema JSON-LD: Article + ItemList + FAQPage (NO Review / AggregateRating) */ -}}
+{{- if .IsPage -}}
+  {{- $article := dict
+    "@context" "https://schema.org"
+    "@type" "Article"
+    "headline" .Title
+    "description" (.Description | default .Site.Params.description)
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "author" (dict "@type" "Organization" "name" .Site.Title)
+    "publisher" (dict "@type" "Organization" "name" .Site.Title)
+  -}}
+  {{- with .Date }}{{ $article = merge $article (dict "datePublished" (.Format "2006-01-02")) }}{{ end -}}
+  {{- with .Params.updated }}
+    {{- $article = merge $article (dict "dateModified" .) -}}
+  {{- else }}
+    {{- with .Lastmod }}{{ $article = merge $article (dict "dateModified" (.Format "2006-01-02")) }}{{ end -}}
+  {{- end -}}
+  <script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
+
+  {{- with .Params.products -}}
+    {{- $items := slice -}}
+    {{- range $idx, $id := . -}}
+      {{- $p := index site.Data.products $id -}}
+      {{- if and $p $p.aktif -}}
+        {{- $items = $items | append (dict
+          "@type" "ListItem"
+          "position" (add $idx 1)
+          "name" $p.nama
+          "url" (printf "%s#produk-%s" $.Permalink $p.id)
+        ) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if gt (len $items) 0 -}}
+      {{- $itemList := dict
+        "@context" "https://schema.org"
+        "@type" "ItemList"
+        "itemListElement" $items
+      -}}
+      <script type="application/ld+json">{{ $itemList | jsonify | safeJS }}</script>
+    {{- end -}}
+  {{- end -}}
+
+  {{- with .Params.faq -}}
+    {{- $faqItems := slice -}}
+    {{- range . -}}
+      {{- $faqItems = $faqItems | append (dict
+        "@type" "Question"
+        "name" .q
+        "acceptedAnswer" (dict "@type" "Answer" "text" .a)
+      ) -}}
+    {{- end -}}
+    {{- if gt (len $faqItems) 0 -}}
+      {{- $faqSchema := dict
+        "@context" "https://schema.org"
+        "@type" "FAQPage"
+        "mainEntity" $faqItems
+      -}}
+      <script type="application/ld+json">{{ $faqSchema | jsonify | safeJS }}</script>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

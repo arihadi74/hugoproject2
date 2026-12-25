@@ -4,14 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ .Site.Title }} — {{ .Site.Params.tagline }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-  <link rel="canonical" href="{{ .Permalink }}">
-  {{ if .Site.Params.noindex }}
-  <meta name="robots" content="noindex, nofollow">
-  {{ else if .Params.noindex }}
-  <meta name="robots" content="noindex, follow">
-  {{ end }}
+  {{ partial "seo/meta.html" . }}
+  {{ partial "seo/schema.html" . }}
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+  {{- $custom := resources.Get "css/custom.css" -}}
+  {{- if $custom }}
+  <link rel="stylesheet" href="{{ ($custom | minify).RelPermalink }}">
+  {{- end }}
 </head>
 <body>
   <header class="site-header">
@@ -27,7 +26,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" data-pagefind-body>
     {{ block "main" . }}{{ end }}
   </main>
 

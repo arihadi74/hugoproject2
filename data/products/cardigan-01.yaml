@@ -1,0 +1,24 @@
+id: cardigan-01
+nama: "Cardigan Rajut Crop Lengan Panjang Korea (Contoh)"
+klaster: fashion-aksesoris
+platform: shopee
+harga_perkiraan: 59000
+harga_update: "2026-12-25"
+rating_shopee: 4.8
+jumlah_ulasan: 5600
+terjual: "5rb+"
+komisi: "20%"
+toko: "Nama Toko C (Mall)"
+link_affiliate: "https://s.shopee.co.id/xxxx-cardigan01"
+sub_id: "cardigan-rajut-01-shopee"
+alt_links: []
+gambar: "img/produk/cardigan-01/main.webp"
+sumber_gambar: "bank-konten-affiliate"
+plus_pembeli:
+  - "rajutan lembut dan tidak gatal"
+  - "warna sesuai foto etalase"
+minus_pembeli:
+  - "agak tipis untuk cuaca sangat dingin"
+sumber_ulasan: "560 ulasan Shopee, diakses 25 Des 2026"
+cocok_untuk: "layering hijab & hangout"
+aktif: true

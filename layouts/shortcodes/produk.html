@@ -1,0 +1,56 @@
+{{- $id := .Get "id" -}}
+{{- $p := index site.Data.products $id -}}
+{{- if not $p -}}
+  <p class="produk-missing">Produk dengan ID <code>{{ $id }}</code> tidak ditemukan.</p>
+{{- else if $p.aktif -}}
+  {{- $platformMap := dict "shopee" "Shopee" "tokopedia" "Tokopedia" "tiktok" "TikTok Shop" "lazada" "Lazada" -}}
+  {{- $platformLabel := index $platformMap $p.platform | default (title $p.platform) -}}
+  {{- $hargaRb := div $p.harga_perkiraan 1000 -}}
+  <article class="produk-card" id="produk-{{ $p.id }}">
+    <div class="produk-card__media">
+      {{- if $p.gambar -}}
+        <img src="{{ $p.gambar | relURL }}" alt="{{ $p.nama }}" loading="lazy" decoding="async">
+      {{- end -}}
+    </div>
+    <div class="produk-card__body">
+      <h3 class="produk-card__title">{{ $p.nama }}</h3>
+      <p class="produk-card__price">
+        <strong>±Rp{{ $hargaRb }}rb</strong> · harga per {{ $p.harga_update }}
+      </p>
+      <p class="produk-card__meta">
+        Rating {{ $p.rating_shopee }} ({{ $p.jumlah_ulasan }} ulasan, terjual {{ $p.terjual }}) di {{ $platformLabel }} · {{ $p.toko }}
+      </p>
+      <div class="produk-card__proscons">
+        <div>
+          <strong>Plus menurut pembeli:</strong>
+          <ul>
+            {{- range $p.plus_pembeli }}<li>{{ . }}</li>{{ end -}}
+          </ul>
+        </div>
+        <div>
+          <strong>Minus menurut pembeli:</strong>
+          <ul>
+            {{- range $p.minus_pembeli }}<li>{{ . }}</li>{{ end -}}
+          </ul>
+        </div>
+      </div>
+      {{- with $p.sumber_ulasan -}}
+        <p class="produk-card__source">Sumber ulasan: {{ . }}</p>
+      {{- end -}}
+      {{- with $p.cocok_untuk -}}
+        <p class="produk-card__fit"><strong>Cocok untuk:</strong> {{ . }}</p>
+      {{- end -}}
+      <div class="produk-card__actions">
+        <a class="produk-btn produk-btn--primary" href="{{ $p.link_affiliate }}" rel="sponsored nofollow noopener" target="_blank">
+          Cek di {{ $platformLabel }} →
+        </a>
+        {{- range $p.alt_links -}}
+          {{- $altLabel := index $platformMap .platform | default (title .platform) -}}
+          <a class="produk-btn produk-btn--secondary" href="{{ .url }}" rel="sponsored nofollow noopener" target="_blank">
+            Cek di {{ $altLabel }} →
+          </a>
+        {{- end -}}
+      </div>
+    </div>
+  </article>
+{{- end -}}

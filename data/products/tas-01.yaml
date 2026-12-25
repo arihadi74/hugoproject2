@@ -1,0 +1,24 @@
+id: tas-01
+nama: "Tas Selempang Wanita Kulit Sintetis Minimalis (Contoh)"
+klaster: fashion-aksesoris
+platform: shopee
+harga_perkiraan: 49000
+harga_update: "2026-12-25"
+rating_shopee: 4.9
+jumlah_ulasan: 12400
+terjual: "10rb+"
+komisi: "18%"
+toko: "Nama Toko A (Star+)"
+link_affiliate: "https://s.shopee.co.id/xxxx-tas01"
+sub_id: "tas-selempang-50rb-01-shopee"
+alt_links: []
+gambar: "img/produk/tas-01/main.webp"
+sumber_gambar: "bank-konten-affiliate"
+plus_pembeli:
+  - "jahitan rapi dan bahan cukup tebal"
+  - "muat HP, dompet, dan bedak"
+minus_pembeli:
+  - "tali kurang panjang untuk crossbody"
+sumber_ulasan: "1.240 ulasan Shopee, diakses 25 Des 2026"
+cocok_untuk: "kuliah & kerja casual"
+aktif: true
