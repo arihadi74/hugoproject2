@@ -1,8 +1,10 @@
 {{- $updated := "" -}}
 {{- with .Params.updated -}}
   {{- $updated = . -}}
-{{- else if not .Lastmod.IsZero -}}
-  {{- $updated = .Lastmod.Format "2006-01-02" -}}
+{{- else -}}
+  {{- if not .Lastmod.IsZero -}}
+    {{- $updated = .Lastmod.Format "2006-01-02" -}}
+  {{- end -}}
 {{- end -}}
 {{- with $updated -}}
 <p class="meta">Terakhir diperbarui: <time datetime="{{ . }}">{{ . }}</time></p>
