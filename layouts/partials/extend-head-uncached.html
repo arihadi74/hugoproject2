@@ -1,0 +1,8 @@
+{{- if .Site.Params.noindex }}
+<meta name="robots" content="noindex, nofollow">
+{{- else if and (eq .Kind "term") (not .Params.index_tag) }}
+<meta name="robots" content="noindex, follow">
+{{- else if .Params.noindex }}
+<meta name="robots" content="noindex, follow">
+{{- end }}
+{{ partial "seo/schema.html" . }}
