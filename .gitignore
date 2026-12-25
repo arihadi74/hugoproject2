@@ -1,0 +1,14 @@
+# Hugo generated files
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Node / Pagefind
+/node_modules/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

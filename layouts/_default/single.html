@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="article-content">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.updated }}
+    <p class="meta">Terakhir diperbarui: {{ . }}</p>
+    {{ end }}
+  </header>
+  {{ .Content }}
+</article>
+{{ end }}

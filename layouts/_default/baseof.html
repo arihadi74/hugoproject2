@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ .Site.Title }} — {{ .Site.Params.tagline }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ if .Site.Params.noindex }}
+  <meta name="robots" content="noindex, nofollow">
+  {{ else if .Params.noindex }}
+  <meta name="robots" content="noindex, follow">
+  {{ end }}
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ "/" | relURL }}">Daftar Belanja</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-list">
+          {{ range .Site.Menus.main }}
+          <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Daftar Belanja</strong> — {{ .Site.Params.tagline }}</p>
+      <p class="footer-links">
+        <a href="{{ "metodologi/" | relURL }}">Metodologi</a> ·
+        <a href="{{ "tentang/" | relURL }}">Tentang</a> ·
+        <a href="{{ "disclosure/" | relURL }}">Disclosure</a>
+      </p>
+      <p class="footer-note">© {{ now.Year }} Daftar Belanja. Sebagian tautan di situs ini adalah tautan afiliasi. Harga dapat berubah sewaktu-waktu.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+baseURL = "https://daftarbelanja.pages.dev/"
+
+[params]
+  env = "staging"
+  noindex = true

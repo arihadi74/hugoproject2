@@ -1,0 +1,5 @@
+baseURL = "https://daftarbelanja.id/"
+
+[params]
+  env = "production"
+  noindex = false

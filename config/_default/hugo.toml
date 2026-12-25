@@ -1,0 +1,41 @@
+baseURL = "https://daftarbelanja.pages.dev/"
+languageCode = "id"
+defaultContentLanguage = "id"
+title = "Daftar Belanja"
+enableRobotsTXT = true
+
+[params]
+  tagline = "Kurasi barang murah & estetik pilihan."
+  description = "Situs kurasi barang murah & estetik (<Rp100rb) berbasis riset ulasan pembeli dan spesifikasi listing."
+  noindex = true
+  author = "Tim Daftar Belanja"
+
+[taxonomies]
+  tag = "tags"
+
+[menu]
+  [[menu.main]]
+    name = "Fashion & Aksesoris"
+    url = "/fashion-aksesoris/"
+    weight = 1
+  [[menu.main]]
+    name = "Beauty"
+    url = "/beauty/"
+    weight = 2
+  [[menu.main]]
+    name = "Rumah & Kos"
+    url = "/rumah-kos/"
+    weight = 3
+  [[menu.main]]
+    name = "Momen"
+    url = "/momen/"
+    weight = 4
+  [[menu.main]]
+    name = "Metodologi"
+    url = "/metodologi/"
+    weight = 5
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
